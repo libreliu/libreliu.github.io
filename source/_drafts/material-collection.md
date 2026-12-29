@@ -21,7 +21,7 @@ $$
 聚四氟乙烯的 BRDF 比较接近完美漫反射。
 
 
-## Perfect Specular
+## Perfect Specular - Fresnel
 
 $$
 \begin{aligned}
@@ -33,8 +33,16 @@ F_r &= \frac{1}{2} \left( r_{||}^2 + r_{\perp}^2 \right)
 = \frac{1}{2} \left[ \left( \frac{\eta \cos \theta_i - \cos \theta_t}{\eta \cos \theta_i + \cos \theta_t} \right)^2 + \left( \frac{\cos \theta_i - \eta \cos \theta_t}{ \cos \theta_i + \eta \cos \theta_t } \right)^2 \right] \\
 
 f_r(p, w_o, w_i) &= F_r(w_r) \frac{\delta(\omega_i - \omega_r)}{|\cos \theta_r|}
+
 \end{aligned}
 $$
+
+### Schlick 近似
+
+$$F_0 = \left(\frac{\eta_i - \eta_t}{\eta_i + \eta_t}\right)^2$$
+
+$$F_{Schlick}(\omega_i, \mathbf{n}) = F_0 + (1 - F_0)(1 - (\omega_i \cdot \mathbf{n}) )^5$$
+
 
 <details>
 <summary>推导</summary>
